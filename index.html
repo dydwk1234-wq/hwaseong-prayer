@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>화성교회 크블팀 기도제목</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #2b4c7e;       /* 차분하고 깊이 있는 네이비 블루 */
+      --primary-light: #eef3fa;
+      --accent: #d97706;        /* 오늘 날짜 강조용 앰버 골드 */
+      --accent-bg: #fffbeb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* 헤더 & 주제말씀 영역 */
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b4c7e 100%);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.15);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .verse-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid #fbbf24;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+
+    .verse-ref {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* 탭 네비게이션 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 섹션 제어 */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 카드 공통 스타일 */
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    /* 1. 공통기도제목 스타일 */
+    .common-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .common-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .common-detail {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    /* 2. 개인기도제목 스타일 */
+    .shuffle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+    .shuffle-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .shuffle-btn:active {
+      transform: scale(0.97);
+    }
+    .person-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .person-prayer {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    /* 3. 릴레이기도 테이블 스타일 */
+    .relay-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 13px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 오늘 날짜 강조 스타일 */
+    tr.today-row {
+      background-color: var(--accent-bg);
+      font-weight: 700;
+    }
+    tr.today-row td {
+      color: #92400e;
+      border-top: 1.5px solid #f59e0b;
+      border-bottom: 1.5px solid #f59e0b;
+    }
+    .today-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* 로딩 및 에러 상태 */
+    .status-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge">주하은다락방</span>
+      <h1>화성교회 크블팀 기도제목</h1>
+      <div class="verse-box">
+        "그 말씀이 육신이 돼 우리 가운데 계셨기에 우리는 그분의 영광을 보았습니다. 그것은 은혜와 진리가 충만한 아버지의 독생자의 영광이었습니다."
+        <span class="verse-ref">요한복음 1:14 (우리말성경)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 탭 메뉴 -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('common', this)">공통기도제목</button>
+      <button class="tab-btn" onclick="switchTab('personal', this)">개인기도제목</button>
+      <button class="tab-btn" onclick="switchTab('relay', this)">릴레이기도</button>
+    </div>
+
+    <!-- 1) 공통기도제목 -->
+    <section id="tab-common" class="tab-content active">
+      <div id="common-list" class="status-msg">기도제목을 불러오는 중입니다...</div>
+    </section>
+
+    <!-- 2) 개인기도제목 -->
+    <section id="tab-personal" class="tab-content">
+      <div class="shuffle-bar">
+        <span>접속할 때마다 순서가 랜덤으로 배치됩니다</span>
+        <button class="shuffle-btn" onclick="renderPersonal()">↻ 순서 섞기</button>
+      </div>
+      <div id="personal-list" class="status-msg">기도제목을 불러오는 중입니다...</div>
+    </section>
+
+    <!-- 3) 릴레이기도 -->
+    <section id="tab-relay" class="tab-content">
+      <div class="card relay-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">날짜</th>
+              <th style="width: 33%;">오전기도담당</th>
+              <th style="width: 33%;">저녁기도담당</th>
+            </tr>
+          </thead>
+          <tbody id="relay-body">
+            <tr><td colspan="3" class="status-msg">일정을 불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SHEET_ID = '1bPV9gmDs2H5wYvE7TDJQ4kB_0cZMhOQdJIfgbLYFXdA';
+    let personalData = [];
+
+    // 구글 시트 시각화 API(gviz)를 통해 JSON 데이터 파싱
+    async function fetchSheetData(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url);
+      const text = await res.text();
+      // google.visualization.Query.setResponse(...) 래퍼 제거
+      const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+      const json = JSON.parse(jsonStr);
+      return json.table.rows;
+    }
+
+    // 셀 값 안전하게 추출 (f: 포맷팅된 텍스트, v: 원본 값)
+    function getCellValue(row, colIndex) {
+      if (!row || !row.c || !row.c[colIndex]) return '';
+      const cell = row.c[colIndex];
+      return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : (cell.v !== null ? String(cell.v).trim() : '');
+    }
+
+    // 탭 전환 로직
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+    }
+
+    // 1) 공통기도제목 로드 (A열: 기도제목, B열: 세부기도제목)
+    async function loadCommon() {
+      const container = document.getElementById('common-list');
+      try {
+        const rows = await fetchSheetData('공통기도제목');
+        let html = '';
+        let count = 0;
+
+        rows.forEach((row) => {
+          const title = getCellValue(row, 0);  // A열 (index 0)
+          const detail = getCellValue(row, 1); // B열 (index 1)
+          if (!title && !detail) return;
+          // 첫 행이 헤더("기도제목", "세부기도제목")일 경우 건너뜀
+          if (count === 0 && (title === '기도제목' || detail === '세부기도제목')) return;
+
+          count++;
+          html += `
+            <div class="card">
+              <div class="common-title">
+                <span class="common-num">기도 ${count}</span>
+                <span>${escapeHtml(title)}</span>
+              </div>
+              <div class="common-detail">${escapeHtml(detail)}</div>
+            </div>
+          `;
+        });
+
+        container.className = '';
+        container.innerHTML = html || '<div class="status-msg">등록된 공통기도제목이 없습니다.</div>';
+      } catch (e) {
+        container.innerHTML = '<div class="status-msg">데이터를 불러오지 못했습니다. 시트 공유 설정을 확인해주세요.</div>';
+      }
+    }
+
+    // 2) 개인기도제목 로드 (A열: 이름, D열: 기도제목)
+    async function loadPersonal() {
+      const container = document.getElementById('personal-list');
+      try {
+        const rows = await fetchSheetData('개인기도제목');
+        personalData = [];
+
+        rows.forEach((row, idx) => {
+          const name = getCellValue(row, 0);   // A열 (index 0)
+          const prayer = getCellValue(row, 3); // D열 (index 3)
+          if (!name && !prayer) return;
+          if (idx === 0 && (name === '이름' || prayer === '기도제목')) return;
+
+          personalData.push({ name, prayer });
+        });
+
+        renderPersonal();
+      } catch (e) {
+        container.innerHTML = '<div class="status-msg">개인기도제목을 불러오지 못했습니다.</div>';
+      }
+    }
+
+    // 피셔-예이츠(Fisher-Yates) 랜덤 셔플 및 렌더링
+    function renderPersonal() {
+      const container = document.getElementById('personal-list');
+      if (personalData.length === 0) {
+        container.innerHTML = '<div class="status-msg">등록된 개인기도제목이 없습니다.</div>';
+        return;
+      }
+
+      const shuffled = [...personalData];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      container.className = '';
+      container.innerHTML = shuffled.map(item => `
+        <div class="card">
+          <div class="person-name">🙏 ${escapeHtml(item.name)}</div>
+          <div class="person-prayer">${escapeHtml(item.prayer)}</div>
+        </div>
+      `).join('');
+    }
+
+    // 3) 릴레이기도 로드 (A열: 날짜, C열: 오전기도담당, D열: 저녁기도담당)
+    async function loadRelay() {
+      const tbody = document.getElementById('relay-body');
+      try {
+        const rows = await fetchSheetData('릴레이기도');
+        let html = '';
+
+        // 오늘 날짜 (한국 시간 기준 월/일 비교용)
+        const now = new Date();
+        const kstNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+        const todayMonth = kstNow.getMonth() + 1;
+        const todayDate = kstNow.getDate();
+
+        rows.forEach((row, idx) => {
+          const dateStr = getCellValue(row, 0);    // A열 (index 0)
+          const morning = getCellValue(row, 2);    // C열 (index 2)
+          const evening = getCellValue(row, 3);    // D열 (index 3)
+          if (!dateStr && !morning && !evening) return;
+          if (idx === 0 && (dateStr === '날짜' || morning.includes('오전'))) return;
+
+          const isToday = checkIsToday(dateStr, todayMonth, todayDate);
+
+          html += `
+            <tr class="${isToday ? 'today-row' : ''}" ${isToday ? 'id="today-relay"' : ''}>
+              <td>
+                ${escapeHtml(dateStr)}
+                ${isToday ? '<span class="today-badge">오늘</span>' : ''}
+              </td>
+              <td>${escapeHtml(morning) || '-'}</td>
+              <td>${escapeHtml(evening) || '-'}</td>
+            </tr>
+          `;
+        });
+
+        tbody.innerHTML = html || '<tr><td colspan="3" class="status-msg">등록된 릴레이 일정이 없습니다.</td></tr>';
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="3" class="status-msg">릴레이 일정을 불러오지 못했습니다.</td></tr>';
+      }
+    }
+
+    // 다양한 날짜 표기(2026-12-10, 12/10, 12월 10일, 12.10 등)에서 오늘 날짜 판별
+    function checkIsToday(dateStr, targetMonth, targetDate) {
+      const nums = dateStr.match(/\d+/g);
+      if (!nums) return false;
+      if (nums.length >= 3) {
+        // YYYY-MM-DD 형태인 경우 뒤의 두 숫자(월, 일) 비교
+        return parseInt(nums[1], 10) === targetMonth && parseInt(nums[2], 10) === targetDate;
+      } else if (nums.length === 2) {
+        // MM/DD 또는 MM월 DD일 형태
+        return parseInt(nums[0], 10) === targetMonth && parseInt(nums[1], 10) === targetDate;
+      }
+      return false;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCommon();
+      loadPersonal();
+      loadRelay();
+    });
+  </script>
+</body>
+</html>
