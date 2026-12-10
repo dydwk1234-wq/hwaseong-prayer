@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>화성교회 크블팀 기도🙏</title>
+  <title>화성교회 크블팀 기도제목</title>
   <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --primary: #2b4c7e;
+      --primary: #2b4c7e;       /* 차분하고 깊이 있는 네이비 블루 */
       --primary-light: #eef3fa;
-      --accent: #d97706;
+      --accent: #d97706;        /* 오늘 날짜 강조용 앰버 골드 */
       --accent-bg: #fffbeb;
       --bg: #f8fafc;
       --card-bg: #ffffff;
@@ -229,8 +229,8 @@
 
   <header>
     <div class="container">
-      <span class="badge">주하은다락방💞</span>
-      <h1>화성교회 크블팀 기도제목🙏</h1>
+      <span class="badge">주하은다락방</span>
+      <h1>화성교회 크블팀 기도제목</h1>
       <div class="verse-box">
         "그 말씀이 육신이 돼 우리 가운데 계셨기에 우리는 그분의 영광을 보았습니다. 그것은 은혜와 진리가 충만한 아버지의 독생자의 영광이었습니다."
         <span class="verse-ref">요한복음 1:14 (우리말성경)</span>
@@ -262,9 +262,9 @@
         <table>
           <thead>
             <tr>
-              <th style="width: 34%;">날짜</th>
-              <th style="width: 33%;">오전기도담당</th>
-              <th style="width: 33%;">저녁기도담당</th>
+              <th style="width: 38%;">날짜</th>
+              <th style="width: 31%;">오전기도담당</th>
+              <th style="width: 31%;">저녁기도담당</th>
             </tr>
           </thead>
           <tbody id="relay-body">
@@ -279,6 +279,7 @@
     const SHEET_ID = '1bPV9gmDs2H5wYvE7TDJQ4kB_0cZMhOQdJIfgbLYFXdA';
     let personalData = [];
 
+    // 구글 시트 시각화 API(gviz)를 통해 JSON 데이터 파싱
     async function fetchSheetData(sheetName) {
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
       const res = await fetch(url);
@@ -288,12 +289,14 @@
       return json.table.rows;
     }
 
+    // 셀 값 안전하게 추출
     function getCellValue(row, colIndex) {
       if (!row || !row.c || !row.c[colIndex]) return '';
       const cell = row.c[colIndex];
       return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : (cell.v !== null ? String(cell.v).trim() : '');
     }
 
+    // 탭 전환 로직
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -310,8 +313,8 @@
         let count = 0;
 
         rows.forEach((row) => {
-          const title = getCellValue(row, 0);
-          const detail = getCellValue(row, 1);
+          const title = getCellValue(row, 0);  // A열
+          const detail = getCellValue(row, 1); // B열
           if (!title && !detail) return;
           if (count === 0 && (title === '기도제목' || detail === '세부기도제목')) return;
 
@@ -327,7 +330,7 @@
         container.className = '';
         container.innerHTML = html || '<div class="status-msg">등록된 공통기도제목이 없습니다.</div>';
       } catch (e) {
-        container.innerHTML = '<div class="status-msg">데이터를 불러오지 못했습니다.</div>';
+        container.innerHTML = '<div class="status-msg">데이터를 불러오지 못했습니다. 시트 공유 설정을 확인해주세요.</div>';
       }
     }
 
@@ -339,8 +342,8 @@
         personalData = [];
 
         rows.forEach((row, idx) => {
-          const name = getCellValue(row, 0);
-          const prayer = getCellValue(row, 3);
+          const name = getCellValue(row, 0);   // A열
+          const prayer = getCellValue(row, 3); // D열
           if (!name && !prayer) return;
           if (idx === 0 && (name === '이름' || prayer === '기도제목')) return;
 
@@ -383,24 +386,26 @@
         const rows = await fetchSheetData('릴레이기도');
         let html = '';
 
+        // 오늘 날짜 (한국 시간 기준)
         const now = new Date();
         const kstNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+        const currentYear = kstNow.getFullYear();
         const todayMonth = kstNow.getMonth() + 1;
         const todayDate = kstNow.getDate();
 
         rows.forEach((row, idx) => {
-          const dateStr = getCellValue(row, 0);
-          const morning = getCellValue(row, 2);
-          const evening = getCellValue(row, 3);
-          if (!dateStr && !morning && !evening) return;
-          if (idx === 0 && (dateStr === '날짜' || morning.includes('오전'))) return;
+          const rawDateStr = getCellValue(row, 0); // A열
+          const morning = getCellValue(row, 2);    // C열
+          const evening = getCellValue(row, 3);    // D열
+          if (!rawDateStr && !morning && !evening) return;
+          if (idx === 0 && (rawDateStr === '날짜' || morning.includes('오전'))) return;
 
-          const isToday = checkIsToday(dateStr, todayMonth, todayDate);
+          const { formattedDate, isToday } = parseRelayDate(rawDateStr, currentYear, todayMonth, todayDate);
 
           html += `
             <tr class="${isToday ? 'today-row' : ''}" ${isToday ? 'id="today-relay"' : ''}>
               <td>
-                ${escapeHtml(dateStr)}
+                ${escapeHtml(formattedDate)}
                 ${isToday ? '<span class="today-badge">오늘</span>' : ''}
               </td>
               <td>${escapeHtml(morning) || '-'}</td>
@@ -415,15 +420,40 @@
       }
     }
 
-    function checkIsToday(dateStr, targetMonth, targetDate) {
+    // 날짜 파싱: 요일 자동 추가 및 오늘 날짜 판별
+    function parseRelayDate(dateStr, defaultYear, targetMonth, targetDate) {
+      const daysKor = ['일', '월', '화', '수', '목', '금', '토'];
       const nums = dateStr.match(/\d+/g);
-      if (!nums) return false;
-      if (nums.length >= 3) {
-        return parseInt(nums[1], 10) === targetMonth && parseInt(nums[2], 10) === targetDate;
-      } else if (nums.length === 2) {
-        return parseInt(nums[0], 10) === targetMonth && parseInt(nums[1], 10) === targetDate;
+      if (!nums || nums.length < 2) {
+        return { formattedDate: dateStr, isToday: false };
       }
-      return false;
+
+      let year = defaultYear;
+      let month, day;
+
+      if (nums.length >= 3) {
+        year = parseInt(nums[0], 10);
+        if (year < 100) year += 2000;
+        month = parseInt(nums[1], 10);
+        day = parseInt(nums[2], 10);
+      } else {
+        month = parseInt(nums[0], 10);
+        day = parseInt(nums[1], 10);
+      }
+
+      const isToday = (month === targetMonth && day === targetDate);
+
+      // 시트에 이미 요일 표기((월), 월요일 등)가 있는지 확인
+      const hasDayAlready = /\([일월화수목금토]\)|[일월화수목금토]요일/.test(dateStr);
+      let formattedDate = dateStr;
+
+      if (!hasDayAlready && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+        const d = new Date(year, month - 1, day);
+        const dayName = daysKor[d.getDay()];
+        formattedDate = `${dateStr} (${dayName})`;
+      }
+
+      return { formattedDate, isToday };
     }
 
     function escapeHtml(str) {
@@ -434,6 +464,7 @@
         .replace(/"/g, '&quot;');
     }
 
+    // 초기 실행
     window.addEventListener('DOMContentLoaded', () => {
       loadCommon();
       loadPersonal();
