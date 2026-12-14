@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>화성교회 크블팀 기도🙏</title>
+  <title>화성교회 크블팀 기도🎄</title>
   <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --primary: #2b4c7e;       /* 차분하고 깊이 있는 네이비 블루 */
-      --primary-light: #eef3fa;
-      --accent: #d97706;        /* 오늘 날짜 강조용 앰버 골드 */
+      --primary: #164e36;       /* 깊은 전나무 딥 그린 */
+      --primary-light: #ebf5f0;
+      --red-main: #991b1b;      /* 따뜻한 크리스마스 버건디 레드 */
+      --red-light: #fef2f2;
+      --accent: #d97706;        /* 별빛 앰버 골드 */
       --accent-bg: #fffbeb;
-      --bg: #f8fafc;
+      --bg: #fdfbf7;            /* 눈송이처럼 포근한 웜 아이보리 배경 */
       --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-sub: #64748b;
-      --border: #e2e8f0;
+      --text-main: #1f2937;
+      --text-sub: #6b7280;
+      --border: #e5e2dc;
     }
 
     * {
@@ -28,9 +30,12 @@
 
     body {
       background-color: var(--bg);
+      /* 은은한 눈송이 도트 패턴 */
+      background-image: radial-gradient(#e5dec9 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text-main);
       line-height: 1.6;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
     .container {
@@ -39,25 +44,40 @@
       padding: 0 16px;
     }
 
-    /* 헤더 & 주제말씀 영역 */
+    /* 헤더 & 주제말씀 영역 (크리스마스 레드 & 골드 포인트) */
     header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #2b4c7e 100%);
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #164e36 100%);
       color: #ffffff;
-      padding: 28px 20px 24px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.15);
-      margin-bottom: 20px;
+      padding: 30px 20px 26px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(127, 29, 29, 0.22);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 헤더 우측 상단 은은한 성탄 장식 */
+    header::after {
+      content: "❄️ ✨ 🎄";
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 1.1rem;
+      opacity: 0.75;
+      letter-spacing: 2px;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fef08a;
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       letter-spacing: 0.5px;
     }
 
@@ -66,23 +86,24 @@
       font-weight: 700;
       margin-bottom: 14px;
       letter-spacing: -0.5px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .verse-box {
-      background: rgba(255, 255, 255, 0.1);
-      border-left: 3px solid #fbbf24;
-      padding: 12px 14px;
-      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.18);
+      border-left: 3px solid #facc15;
+      padding: 13px 15px;
+      border-radius: 10px;
       font-size: 0.88rem;
       line-height: 1.55;
-      color: #f1f5f9;
+      color: #fefce8;
     }
 
     .verse-ref {
       display: block;
       margin-top: 6px;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #fde047;
       text-align: right;
       font-weight: 500;
     }
@@ -90,11 +111,12 @@
     /* 탭 네비게이션 */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 18px;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
+      background: #efeae1;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid #e5dec9;
     }
 
     .tab-btn {
@@ -102,7 +124,7 @@
       padding: 10px 0;
       border: none;
       background: transparent;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-sub);
@@ -112,8 +134,8 @@
 
     .tab-btn.active {
       background: var(--card-bg);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      color: var(--red-main);
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.1);
     }
 
     /* 섹션 제어 */
@@ -133,11 +155,12 @@
     /* 카드 공통 스타일 */
     .card {
       background: var(--card-bg);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       margin-bottom: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      border-top: 3px solid var(--primary);
+      box-shadow: 0 3px 10px rgba(22, 78, 54, 0.04);
     }
 
     /* 1. 공통기도제목 스타일 */
@@ -146,6 +169,13 @@
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .common-title::before {
+      content: "🎄";
+      font-size: 0.95rem;
     }
     .common-detail {
       font-size: 0.94rem;
@@ -154,10 +184,13 @@
     }
 
     /* 2. 개인기도제목 스타일 */
+    #tab-personal .card {
+      border-top-color: var(--red-main);
+    }
     .person-name {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--red-main);
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -173,6 +206,7 @@
     .relay-card {
       padding: 0;
       overflow: hidden;
+      border-top: 3px solid var(--accent);
     }
     table {
       width: 100%;
@@ -184,8 +218,8 @@
       background: var(--primary-light);
       color: var(--primary);
       font-weight: 700;
-      padding: 12px 8px;
-      border-bottom: 1px solid var(--border);
+      padding: 13px 8px;
+      border-bottom: 1px solid #d1e3da;
     }
     td {
       padding: 13px 8px;
@@ -197,23 +231,24 @@
 
     /* 오늘 날짜 강조 스타일 */
     tr.today-row {
-      background-color: var(--accent-bg);
+      background-color: var(--red-light);
       font-weight: 700;
     }
     tr.today-row td {
-      color: #92400e;
-      border-top: 1.5px solid #f59e0b;
-      border-bottom: 1.5px solid #f59e0b;
+      color: var(--red-main);
+      border-top: 1.5px solid #fca5a5;
+      border-bottom: 1.5px solid #fca5a5;
     }
     .today-badge {
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
+      background: var(--red-main);
+      color: #fef08a;
       font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
       margin-left: 4px;
       vertical-align: middle;
+      font-weight: 700;
     }
 
     /* 로딩 및 에러 상태 */
